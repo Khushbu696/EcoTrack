@@ -1,0 +1,293 @@
+.home-page {
+  padding-top: var(--navbar-height);
+  min-height: 100vh;
+}
+
+/* ─── Hero Section ─── */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-3xl);
+  padding: var(--space-3xl) var(--space-xl);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-lg);
+  border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: var(--space-md);
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xl);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* Hero Visuals - Animated Planet & Orbits */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+}
+
+.planet-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.planet {
+  font-size: 5rem;
+  animation: float 4s ease-in-out infinite;
+  z-index: 10;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  animation: spin linear infinite;
+}
+
+.orbit-1 { width: 220px; height: 220px; animation-duration: 20s; }
+.orbit-2 { width: 320px; height: 320px; animation-duration: 25s; animation-direction: reverse; }
+.orbit-3 { width: 420px; height: 420px; animation-duration: 30s; }
+.orbit-4 { width: 520px; height: 520px; animation-duration: 35s; animation-direction: reverse; }
+
+.orbit-item {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  background: var(--bg-card);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  /* Counter-rotate to stay upright */
+  animation: counterSpin linear infinite;
+}
+
+.orbit-1 .orbit-item { animation-duration: 20s; }
+.orbit-2 .orbit-item { animation-duration: 25s; animation-direction: reverse; }
+.orbit-3 .orbit-item { animation-duration: 30s; }
+.orbit-4 .orbit-item { animation-duration: 35s; animation-direction: reverse; }
+
+
+@keyframes spin {
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes counterSpin {
+  100% { transform: translateX(-50%) rotate(-360deg); }
+}
+
+
+/* ─── Features Section ─── */
+.features-section {
+  padding: var(--space-3xl) var(--space-xl);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: var(--space-3xl);
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.feature-card {
+  padding: var(--space-xl);
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: var(--transition-normal);
+  border: 1px solid transparent;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto var(--space-md);
+}
+
+.feature-icon.green  { background: rgba(46, 125, 50, 0.1); }
+.feature-icon.blue   { background: rgba(79, 195, 247, 0.15); }
+.feature-icon.orange { background: rgba(255, 183, 77, 0.15); }
+.feature-icon.purple { background: rgba(206, 147, 216, 0.15); }
+
+.feature-card h3 {
+  margin-bottom: var(--space-sm);
+  font-size: 1.25rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+/* ─── CTA Section ─── */
+.cta-section {
+  padding: var(--space-3xl) var(--space-xl);
+  background: linear-gradient(135deg, var(--bg) 0%, #E8F5E9 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.cta-content {
+  background: #fff;
+  padding: var(--space-3xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-width: 800px;
+  width: 100%;
+  border: 1px solid var(--border);
+}
+
+.cta-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--primary-dark);
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+
+/* ─── Footer ─── */
+.footer {
+  text-align: center;
+  padding: var(--space-lg);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: var(--space-3xl);
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    height: 400px;
+    margin-top: var(--space-xl);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .orbit-3, .orbit-4 {
+    display: none;
+  }
+}

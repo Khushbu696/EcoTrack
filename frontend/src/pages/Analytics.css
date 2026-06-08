@@ -1,0 +1,45 @@
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+.chart-card {
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container {
+  flex: 1;
+  min-height: 0; /* Important for recharts responsiveness */
+}
+
+/* Custom Tooltip for Recharts */
+.custom-tooltip {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.tooltip-label {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.tooltip-item {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+@media (max-width: 1024px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

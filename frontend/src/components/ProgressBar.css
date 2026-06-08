@@ -1,0 +1,17 @@
+.progress-track-sm { height: 5px; }
+.progress-track-md { height: 8px; }
+.progress-track-lg { height: 12px; }
+
+.progress-fill-green  { background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%); }
+.progress-fill-blue   { background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 100%); }
+.progress-fill-orange { background: linear-gradient(90deg, #E65100 0%, var(--warning) 100%); }
+.progress-fill-purple { background: linear-gradient(90deg, #7B1FA2 0%, var(--purple) 100%); }
+
+.progress-percent {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.progress-percent.complete {
+  color: var(--success);
+}

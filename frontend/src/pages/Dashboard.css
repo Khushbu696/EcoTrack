@@ -1,0 +1,147 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-xl);
+}
+
+.mb-xl {
+  margin-bottom: var(--space-xl);
+}
+
+/* ─── Active Goals List ─── */
+.dash-goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.dash-goal-item {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.dash-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.dash-goal-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ─── Impact Visual ─── */
+.impact-visual {
+  display: flex;
+  justify-content: space-around;
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.impact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.impact-icon {
+  font-size: 2rem;
+  background: var(--bg);
+  width: 50px; height: 50px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.impact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.impact-info strong {
+  font-size: 1.1rem;
+  color: var(--primary-dark);
+}
+
+.impact-info span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ─── Activity Feed ─── */
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.activity-item {
+  display: flex;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.activity-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.activity-points {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(102, 187, 106, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  height: fit-content;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .impact-visual {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+}
