@@ -98,21 +98,21 @@ function Dashboard() {
               <div className="impact-item">
                 <div className="impact-icon">🌳</div>
                 <div className="impact-info">
-                  <strong>8 Trees</strong>
+                  <strong>{Math.max(1, Math.floor((user?.carbonSaved || 0) / 5)) || Math.max(1, Math.floor((user?.points || 0) / 150))} Trees</strong>
                   <span>Planted</span>
                 </div>
               </div>
               <div className="impact-item">
                 <div className="impact-icon">🚗</div>
                 <div className="impact-info">
-                  <strong>150 Miles</strong>
+                  <strong>{Math.max(10, Math.round((user?.carbonSaved || 0) * 2.4)) || Math.max(10, Math.round((user?.points || 0) * 0.1))} Miles</strong>
                   <span>Not Driven</span>
                 </div>
               </div>
               <div className="impact-item">
                 <div className="impact-icon">📱</div>
                 <div className="impact-info">
-                  <strong>4,200 hrs</strong>
+                  <strong>{(Math.max(100, Math.round((user?.carbonSaved || 0) * 100)) || Math.max(100, Math.round((user?.points || 0) * 4.2))).toLocaleString()} hrs</strong>
                   <span>Phone Charged</span>
                 </div>
               </div>

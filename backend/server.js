@@ -23,6 +23,7 @@ app.use('/api/goals', require('./routes/goalRoutes'));
 app.use('/api/challenges', require('./routes/challengeRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
 app.use('/api/posts', require('./routes/postRoutes'));
+app.use('/api/activities', require('./routes/activityRoutes'));
 
 // Basic route
 app.get('/', (req, res) => {

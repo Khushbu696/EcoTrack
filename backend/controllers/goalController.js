@@ -1,5 +1,6 @@
 const Goal = require('../models/Goal');
 const User = require('../models/User');
+const Activity = require('../models/Activity');
 
 // @desc    Get goals
 // @route   GET /api/goals
@@ -22,18 +23,32 @@ const getGoals = async (req, res, next) => {
 // @access  Private
 const createGoal = async (req, res, next) => {
   try {
-    const { title, category, targetValue } = req.body;
+    const { title, category, description, target, unit, points } = req.body;
 
-    if (!title || !category || !targetValue) {
+    if (!title || !category || !target) {
       res.status(400);
-      throw new Error('Please add all fields');
+      throw new Error('Please add title, category, and target');
     }
 
     const goal = await Goal.create({
       title,
       category,
-      targetValue,
+      description: description || '',
+      target: Number(target),
+      progress: 0,
+      unit: unit || 'days',
+      points: Number(points) || Number(target) * 10,
       userId: req.user.id,
+    });
+
+    // Log Activity
+    await Activity.create({
+      userId: req.user.id,
+      type: 'goal_created',
+      icon: '🎯',
+      title: `Set a new goal: "${title}"`,
+      description: `Target: ${target} ${unit || 'days'} for ${Number(points) || Number(target) * 10} points.`,
+      points: 0,
     });
 
     res.status(201).json({
@@ -49,7 +64,7 @@ const createGoal = async (req, res, next) => {
 // @desc    Update goal progress
 // @route   PUT /api/goals/:id
 // @access  Private
-const updateGoalProgress = async (req, res, next) => {
+const updateGoal = async (req, res, next) => {
   try {
     const goal = await Goal.findById(req.params.id);
 
@@ -64,17 +79,77 @@ const updateGoalProgress = async (req, res, next) => {
       throw new Error('User not authorized');
     }
 
-    const updatedGoal = await Goal.findByIdAndUpdate(
-      req.params.id,
-      { currentProgress: req.body.currentProgress },
-      { new: true }
-    );
+    const oldProgress = goal.progress;
+    const { progress } = req.body;
 
-    // If goal completed, add eco points
-    if (updatedGoal.currentProgress >= updatedGoal.targetValue && goal.currentProgress < goal.targetValue) {
+    if (progress === undefined) {
+      res.status(400);
+      throw new Error('Please provide progress value');
+    }
+
+    goal.progress = Math.min(Number(progress), goal.target);
+    const updatedGoal = await goal.save();
+
+    // Check if goal completed in this update
+    const isNowCompleted = updatedGoal.progress >= updatedGoal.target;
+    const wasCompletedBefore = oldProgress >= goal.target;
+
+    if (isNowCompleted && !wasCompletedBefore) {
+      // Reward user
       const user = await User.findById(req.user.id);
-      user.ecoPoints += 100; // Add 100 points for completing a goal
+      const pointsEarned = goal.points || 150;
+      const carbonSaved = Number((pointsEarned * 0.1).toFixed(2));
+
+      user.points += pointsEarned;
+      user.goalsCompleted += 1;
+      user.carbonSaved = Number((user.carbonSaved + carbonSaved).toFixed(2));
+
+      // Level Progression logic
+      user.levelNum = Math.floor(user.points / 250) + 1;
+      user.level = user.levelNum >= 5 ? 'Eco Warrior' : user.levelNum >= 3 ? 'Earth Guardian' : 'Green Starter';
+
+      // Badge Unlock logic
+      user.badges = user.badges.map((badge) => {
+        if (badge.id === 1 && !badge.earned) {
+          // Completed first goal badge
+          return { ...badge, earned: true };
+        }
+        if (badge.id === 2 && goal.category === 'water' && !badge.earned) {
+          // Water saver badge
+          return { ...badge, earned: true };
+        }
+        if (badge.id === 3 && goal.category === 'energy' && !badge.earned) {
+          // Energy ninja badge
+          return { ...badge, earned: true };
+        }
+        if (badge.id === 4 && goal.category === 'waste' && !badge.earned) {
+          // Zero waste hero badge
+          return { ...badge, earned: true };
+        }
+        return badge;
+      });
+
       await user.save();
+
+      // Log Completed Activity
+      await Activity.create({
+        userId: req.user.id,
+        type: 'goal_completed',
+        icon: '🎯',
+        title: `Completed: "${goal.title}"!`,
+        description: `Earned ${pointsEarned} points and saved ${carbonSaved} kg CO₂.`,
+        points: pointsEarned,
+      });
+    } else {
+      // Just progress update
+      await Activity.create({
+        userId: req.user.id,
+        type: 'goal_progress',
+        icon: '📈',
+        title: `Updated "${goal.title}" progress`,
+        description: `${updatedGoal.progress} of ${goal.target} ${goal.unit} completed.`,
+        points: 0,
+      });
     }
 
     res.status(200).json({
@@ -120,6 +195,6 @@ const deleteGoal = async (req, res, next) => {
 module.exports = {
   getGoals,
   createGoal,
-  updateGoalProgress,
+  updateGoal,
   deleteGoal,
 };

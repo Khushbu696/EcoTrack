@@ -193,6 +193,7 @@ input, textarea, select {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
   padding: 0.625rem 1.25rem;
   border-radius: var(--radius-md);

@@ -10,6 +10,34 @@ const challengeSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Please add a description'],
     },
+    category: {
+      type: String,
+      default: 'general',
+    },
+    icon: {
+      type: String,
+      default: '🏆',
+    },
+    points: {
+      type: Number,
+      default: 100,
+    },
+    difficulty: {
+      type: String,
+      default: 'Medium',
+    },
+    duration: {
+      type: String,
+      default: '30 days',
+    },
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+    progress: {
+      type: Number,
+      default: 0,
+    },
     participants: [
       {
         type: mongoose.Schema.Types.ObjectId,

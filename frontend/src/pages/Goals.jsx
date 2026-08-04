@@ -13,6 +13,9 @@ function Goals() {
     title: '', category: 'waste', description: '', target: '', unit: ''
   })
 
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const [goalToDelete, setGoalToDelete] = useState(null)
+
   const handleAddGoal = (e) => {
     e.preventDefault()
     addGoal({
@@ -32,6 +35,23 @@ function Goals() {
     updateGoal({ ...goal, progress: newProgress })
   }
 
+  const initiateDeleteGoal = (goal) => {
+    setGoalToDelete(goal)
+    setIsDeleteModalOpen(true)
+  }
+
+  const cancelDeleteGoal = () => {
+    setIsDeleteModalOpen(false)
+    setGoalToDelete(null)
+  }
+
+  const handleConfirmDeleteGoal = () => {
+    if (goalToDelete) {
+      deleteGoal(goalToDelete._id || goalToDelete.id)
+      cancelDeleteGoal()
+    }
+  }
+
   return (
     <div className="page-content">
       <div className="page-header section-heading">
@@ -46,7 +66,7 @@ function Goals() {
 
       <div className="goals-grid">
         {goals.map(goal => (
-          <div key={goal.id} className="card goal-card">
+          <div key={goal._id || goal.id} className="card goal-card">
             <div className="goal-card-header">
               <span className={`goal-icon ${goal.category}`}>
                 {goal.category === 'waste' ? '♻️' : 
@@ -55,7 +75,7 @@ function Goals() {
                  goal.category === 'transport' ? '🚌' : '🥗'}
               </span>
               <div className="goal-actions">
-                <button className="btn-icon" onClick={() => deleteGoal(goal.id)} title="Delete">🗑️</button>
+                <button className="btn btn-ghost btn-sm" onClick={() => initiateDeleteGoal(goal)} title="Delete">Delete</button>
               </div>
             </div>
             
@@ -160,6 +180,17 @@ function Goals() {
             <button type="submit" className="btn btn-primary">Save Goal</button>
           </div>
         </form>
+      </Modal>
+
+      {/* Delete Goal Confirmation Modal */}
+      <Modal isOpen={isDeleteModalOpen} onClose={cancelDeleteGoal} title="Confirm Delete" size="sm">
+        <div>
+          <p className="mb-md">Are you sure you want to delete the goal "<strong>{goalToDelete?.title}</strong>"? This action cannot be undone.</p>
+          <div className="flex justify-between mt-md">
+            <button className="btn btn-ghost" onClick={cancelDeleteGoal}>Cancel</button>
+            <button className="btn btn-danger" onClick={handleConfirmDeleteGoal}>Delete</button>
+          </div>
+        </div>
       </Modal>
     </div>
   )

@@ -9,7 +9,7 @@ function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
@@ -19,9 +19,12 @@ function Login() {
       return
     }
 
-    // Mock successful login
-    login({ email: formData.email })
-    navigate('/dashboard')
+    try {
+      await login(formData)
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err.message || 'Login failed. Please check your credentials.')
+    }
   }
 
   return (

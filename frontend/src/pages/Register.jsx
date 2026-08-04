@@ -5,11 +5,11 @@ import './Auth.css'
 
 function Register() {
   const navigate = useNavigate()
-  const { login } = useApp()
+  const { register } = useApp()
   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
@@ -23,9 +23,12 @@ function Register() {
       return
     }
 
-    // Mock successful registration + login
-    login({ name: formData.name, email: formData.email })
-    navigate('/dashboard')
+    try {
+      await register(formData.name, formData.email, formData.password)
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err.message || 'Registration failed. Please try again.')
+    }
   }
 
   return (

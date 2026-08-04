@@ -16,11 +16,23 @@ const goalSchema = new mongoose.Schema(
       required: [true, 'Please select a category'],
       enum: ['waste', 'energy', 'water', 'transport', 'food', 'nature'],
     },
-    targetValue: {
+    description: {
+      type: String,
+      default: '',
+    },
+    target: {
       type: Number,
       required: [true, 'Please add a target value'],
     },
-    currentProgress: {
+    progress: {
+      type: Number,
+      default: 0,
+    },
+    unit: {
+      type: String,
+      default: '',
+    },
+    points: {
       type: Number,
       default: 0,
     },

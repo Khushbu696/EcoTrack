@@ -1,12 +1,11 @@
 import { useApp } from '../context/AppContext'
 import ProgressBar from '../components/ProgressBar'
 import Leaderboard from '../components/Leaderboard'
-import { mockLeaderboard } from '../data/mockData'
 import './Challenges.css'
 
 function Challenges() {
   const { state, joinChallenge, leaveChallenge } = useApp()
-  const { challenges } = state
+  const { challenges, leaderboard } = state
 
   const featured = challenges.filter(c => c.featured)
   const available = challenges.filter(c => !c.featured)
@@ -99,7 +98,7 @@ function Challenges() {
             <div className="section-heading">
               <h2>Global Leaderboard</h2>
             </div>
-            <Leaderboard users={mockLeaderboard} limit={8} />
+            <Leaderboard users={leaderboard || []} limit={8} />
           </div>
         </div>
       </div>

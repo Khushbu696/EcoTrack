@@ -1,9 +1,20 @@
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, BarChart, Bar, Cell } from 'recharts'
-import { mockAnalytics } from '../data/mockData'
+import { useApp } from '../context/AppContext'
 import './Analytics.css'
 
 function Analytics() {
-  const { monthlyProgress, categoryBreakdown, impactStats } = mockAnalytics
+  const { state } = useApp()
+  const analytics = state.analytics
+
+  if (!analytics) {
+    return (
+      <div className="page-content" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
+        <h3>Loading dynamic analytics...</h3>
+      </div>
+    )
+  }
+
+  const { monthlyProgress, categoryBreakdown, impactStats } = analytics
 
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
