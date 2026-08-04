@@ -1,5 +1,8 @@
 import { createContext, useContext, useReducer, useEffect } from 'react'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || ''
+const buildApiUrl = (path) => `${API_BASE_URL}${path}`
+
 /* ─── Initial State ─────────────────────────────────── */
 const initialState = {
   isAuthenticated: false,
@@ -216,7 +219,7 @@ export function AppProvider({ children }) {
     if (token) {
       headers['Authorization'] = `Bearer ${token}`
     }
-    const response = await fetch(url, { ...options, headers })
+    const response = await fetch(buildApiUrl(url), { ...options, headers })
     const json = await response.json()
     if (!response.ok) {
       throw new Error(json.message || 'API request failed')
@@ -269,7 +272,7 @@ export function AppProvider({ children }) {
 
   /* ── Action Creators with MongoDB Persistence ── */
   const login = async (credentials) => {
-    const response = await fetch('/api/auth/login', {
+    const response = await fetch(buildApiUrl('/api/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
@@ -283,7 +286,7 @@ export function AppProvider({ children }) {
   }
 
   const register = async (name, email, password) => {
-    const response = await fetch('/api/auth/signup', {
+    const response = await fetch(buildApiUrl('/api/auth/signup'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),

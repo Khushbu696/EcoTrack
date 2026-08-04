@@ -2,6 +2,12 @@
 
 EcoTrack is a full-stack sustainability dashboard that helps users track eco-friendly habits, set goals, join challenges, and monitor their environmental impact. The app combines a React frontend with an Express and MongoDB backend to provide a polished experience for personal impact tracking and community engagement.
 
+## 🌐 Live Demo
+
+🚀 **Frontend:** https://eco-track-green.netlify.app/
+
+🔗 **Backend API:** https://ecotrack-vdhs.onrender.com
+
 ## Preview
 
 ### Home Page
