@@ -16,7 +16,7 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://eco-track-green.netlify.app/"
+    "https://eco-track-green.netlify.app"
   ],
   credentials: true
 }));
